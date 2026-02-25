@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Aula 3: Matrizes na Prática</title>
+    <style>
+        :root {
+            --primaria: #0277bd;
+            --secundaria: #e1f5fe;
+            --destaque: #f57c00;
+            --texto: #263238;
+        }
+
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f5f5f5; color: var(--texto); padding: 20px; line-height: 1.6; }
+        .container { background: white; border-radius: 15px; padding: 30px; max-width: 900px; margin: 0 auto; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-bottom: 8px solid var(--primaria); }
+
+        /* Estilo da Prateleira (Matriz) */
+        .prateleira { display: flex; justify-content: center; gap: 10px; margin: 30px 0; background: #8d6e63; padding: 20px 10px; border-radius: 5px; border-bottom: 10px solid #5d4037; }
+        .espaco-livro { width: 150px; height: 180px; background: #fff; border: 2px solid #d7ccc8; border-radius: 4px; position: relative; display: flex; align-items: flex-end; justify-content: center; }
+        .livro { width: 80%; background: var(--primaria); color: white; padding: 10px 5px; border-radius: 3px; font-size: 0.9em; font-weight: bold; margin-bottom: 10px; text-align: center; writing-mode: vertical-rl; transform: rotate(180deg); }
+        .indice-tag { position: absolute; top: -35px; background: var(--destaque); color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; }
+
+        /* Interface de entrada */
+        .controles { background: var(--secundaria); padding: 20px; border-radius: 10px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+        input, button { padding: 12px; border-radius: 5px; border: 1px solid #ccc; font-size: 16px; }
+        button { background: var(--primaria); color: white; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        button:hover { background: #01579b; }
+
+        /* Modal Integrado */
+        #modal-aviso { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:10; justify-content:center; align-items:center; }
+        .modal-box { background:white; padding:30px; border-radius:15px; text-align:center; max-width:450px; border: 4px solid var(--primaria); }
+
+        /* Prova */
+        #secao-prova { display: none; text-align: left; }
+        .pergunta { background: #fdfdfd; padding: 15px; margin-bottom: 15px; border-left: 5px solid var(--destaque); border-radius: 5px; }
+        
+        footer { margin-top: 40px; font-size: 0.85em; color: #777; border-top: 1px solid #eee; padding-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div id="aula-pratica" class="container">
+    <h1>📚 O Organizador de Biblioteca (Matriz)</h1>
+    <p>Uma <b>Matriz Unidimensional</b> funciona como uma prateleira: uma linha única onde cada livro tem seu lugar exato (índice).</p>
+    <div style="background-color: #fff9c4; padding: 15px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #fbc02d;">
+        <h3 style="margin-top: 0; color: #f57c00;">🛠️ O que você precisa fazer:</h3>
+        <ul style="margin-bottom: 0;">
+            <li><strong>Passo 1:</strong> Observe os números acima de cada espaço (Índices). Lembre-se que na computação começamos do <strong>0</strong>.</li>
+            <li><strong>Passo 2:</strong> Digite o <strong>Título do Livro</strong> que deseja organizar.</li>
+            <li><strong>Passo 3:</strong> Escolha uma posição de <strong>0 a 3</strong> e digite no campo "Índice".</li>
+            <li><strong>Passo 4:</strong> Clique em <strong>"Organizar Livro"</strong> para gravar o dado na memória da matriz.</li>
+            <li><strong>Passo 5:</strong> Complete os 4 espaços para finalizar!</li>
+        </ul>
+    </div>
+    <div class="prateleira">
+        <div class="espaco-livro" id="pos-0"><span class="indice-tag">Índice [0]</span></div>
+        <div class="espaco-livro" id="pos-1"><span class="indice-tag">Índice [1]</span></div>
+        <div class="espaco-livro" id="pos-2"><span class="indice-tag">Índice [2]</span></div>
+        <div class="espaco-livro" id="pos-3"><span class="indice-tag">Índice [3]</span></div>
+    </div>
+
+    <div class="controles">
+        <input type="text" id="tituloLivro" placeholder="Título do Livro">
+        <input type="number" id="posicaoIdx" placeholder="Índice (0-3)" min="0" max="3" style="width: 100px;">
+        <button onclick="adicionarLivro()">ORGANIZAR LIVRO</button>
+    </div>
+
+    <footer>
+        Idealizado pela <strong>Profª Adriana Bett Terebinto</strong> | Disciplina: Informática
+    </footer>
+</div>
+
+<div id="secao-prova" class="container">
+    <h2>📝 Avaliação de Conhecimento</h2>
+    <div class="pergunta">
+        <p>1. Se a nossa prateleira tem 4 espaços, qual o índice do último espaço?</p>
+        <input type="radio" name="q1" value="0"> 4 <br>
+        <input type="radio" name="q1" value="2.5"> 3 (Pois começamos do zero)
+    </div>
+    <div class="pergunta">
+        <p>2. Por que usamos matrizes na computação?</p>
+        <input type="radio" name="q2" value="2.5"> Para organizar muitos dados parecidos em uma única estrutura.<br>
+        <input type="radio" name="q2" value="0"> Para o computador gastar menos bateria.
+    </div>
+    <div class="pergunta">
+        <p>3. Qual estrutura usamos para criar um "pacote" com Nome, Idade e Telefone de um aluno?</p>
+        <input type="radio" name="q3" value="2.5"> Registro.<br>
+        <input type="radio" name="q3" value="0"> Matriz simples.
+    </div>
+    <div class="pergunta">
+        <p>4. Em uma matriz unidimensional, como acessamos um dado específico?</p>
+        <input type="radio" name="q4" value="0"> Chutando um nome qualquer. <br>
+        <input type="radio" name="q4" value="2.5"> Informando o nome da matriz e o seu índice (posição).
+    </div>
+    <button onclick="gerarNota()" style="width:100%; background: var(--destaque);">FINALIZAR AVALIAÇÃO</button>
+    <h3 id="notaFinal" style="text-align:center; color: var(--primaria);"></h3>
+</div>
+
+<div id="modal-aviso">
+    <div class="modal-box">
+        <h2>✅ Prateleira Organizada!</h2>
+        <p>Você completou a sua matriz. Deseja corrigir algum livro ou quer ir para a avaliação?</p>
+        <button onclick="fecharModal()" style="background:#777">REVISAR</button>
+        <button onclick="iniciarProva()" style="background:var(--destaque)">IR PARA AVALIAÇÃO</button>
+    </div>
+</div>
+
+<script>
+    let contador = new Set();
+
+    function adicionarLivro() {
+        const titulo = document.getElementById('tituloLivro').value;
+        const idx = document.getElementById('posicaoIdx').value;
+
+        if(!titulo || idx === "") return;
+
+        const espaco = document.getElementById('pos-' + idx);
+        if(espaco) {
+            // Remove livro antigo se existir
+            const antigo = espaco.querySelector('.livro');
+            if(antigo) antigo.remove();
+
+            const novoLivro = document.createElement('div');
+            novoLivro.className = 'livro';
+            novoLivro.innerText = titulo;
+            espaco.appendChild(novoLivro);
+            
+            contador.add(idx);
+            document.getElementById('tituloLivro').value = "";
+            document.getElementById('posicaoIdx').value = "";
+        }
+
+        if(contador.size === 4) {
+            document.getElementById('modal-aviso').style.display = 'flex';
+        }
+    }
+
+    function fecharModal() { document.getElementById('modal-aviso').style.display = 'none'; }
+    
+    function iniciarProva() {
+        document.getElementById('modal-aviso').style.display = 'none';
+        document.getElementById('aula-pratica').style.display = 'none';
+        document.getElementById('secao-prova').style.display = 'block';
+    }
+
+    function gerarNota() {
+        let nota = 0;
+        const sel = document.querySelectorAll('input[type="radio"]:checked');
+        if(sel.length < 4) return alert("Responda todas as perguntas!");
+        
+        sel.forEach(r => nota += parseFloat(r.value));
+        document.getElementById('notaFinal').innerText = "Sua nota final é: " + nota.toFixed(1) + " / 10";
+    }
+</script>
+
+</body>
+</html>
